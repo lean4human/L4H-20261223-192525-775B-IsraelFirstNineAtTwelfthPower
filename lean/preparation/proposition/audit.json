@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "base",
+      "conclusion": "Natural bases range over every positive integer. The domain includes the bases one and two and each power of ten, and excludes zero.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "Natural bases range over every positive integer. The domain includes the bases one and two and each power of ten, and excludes zero.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "exponent",
+      "conclusion": "Only positive natural exponents are eligible. Exponent zero would give one, so it cannot contain the digit nine.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "Only positive natural exponents are eligible. Exponent zero would give one, so it cannot contain the digit nine.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "minimal",
+      "conclusion": "The least witness is selected using the natural-number minimum under the digit membership predicate. Every smaller positive power is excluded by this minimum.",
+      "definitions": "The least witness is selected using the natural-number minimum under the digit membership predicate. Every smaller positive power is excluded by this minimum.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "decimal",
+      "conclusion": "The base-ten digit list may be in reverse order of display, but digit membership is insensitive to order. Every decimal position is tested.",
+      "definitions": "The base-ten digit list may be in reverse order of display, but digit membership is insensitive to order. Every decimal position is tested.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "power",
+      "conclusion": "Ordinary natural exponentiation is used before taking the base-ten digits. The product is exact rather than approximate or modulo a bound.",
+      "definitions": "Ordinary natural exponentiation is used before taking the base-ten digits. The product is exact rather than approximate or modulo a bound.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "empty",
+      "conclusion": "The alternative signed result is minus one if no eligible exponent exists. This distinguishes an absent witness from every positive least exponent.",
+      "definitions": "The alternative signed result is minus one if no eligible exponent exists. This distinguishes an absent witness from every positive least exponent.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "equality",
+      "conclusion": "The comparison demands exactly twelve as the least witness, so an earlier hit would make it false even when the twelfth power contains nine.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The comparison demands exactly twelve as the least witness, so an earlier hit would make it false even when the twelfth power contains nine.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "both",
+      "conclusion": "The two implications are required in the same universal statement. The first occurrence at twelve has to characterize exactly the specified family of bases.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The two implications are required in the same universal statement. The first occurrence at twelve has to characterize exactly the specified family of bases.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "twice",
+      "conclusion": "The displayed equality with twice a power of ten explicitly realizes the source condition on the half of the base. No other even bases are included by definition.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The displayed equality with twice a power of ten explicitly realizes the source condition on the half of the base. No other even bases are included by definition.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The target quantifies every positive natural base. Witness exponents are natural and positive, and the least value is used.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one never has an occurrence; base two first has one in four thousand and ninety-six, its twelfth power. The finite replay also checks base four.",
+      "clause": "ten",
+      "conclusion": "The exponent on ten is a natural number and can be zero. Thus the classified family includes two as well as two followed by any positive number of zeros.",
+      "definitions": "Exact integer powers followed by membership of digit nine in the ordinary base-ten expansion define the witness predicate.",
+      "dependencies": "The target uses ordinary natural exponentiation, decimal digit lists, signed integer comparison and the well-defined natural least witness. No unresolved reduction is assumed.",
+      "hypotheses": "The only domain restriction is positivity of the base. The exponent defining an occurrence is positive.",
+      "nonvacuity": "Independent arithmetic-digit and decimal-string enumerations agreed for the full ten-thousand-input table, including all five absent bases and four bases with first occurrence at twelve.",
+      "quantifiers": "The exponent on ten is a natural number and can be zero. Thus the classified family includes two as well as two followed by any positive number of zeros.",
+      "scope_and_credit": "Robert Israel stated the definition and the conjectures in lines five and six of the fixed revision. The cited external proofs address some components of the broader conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a8319414cae8fc7b9b0800fa0fa5a440edb1e988f0da7f0c10dbf8e542b4fc3",
+  "repository": "lean4human/L4H-20261223-192525-775B-IsraelFirstNineAtTwelfthPower",
+  "reviewer_operation": "site-review-MDJxeHz8BrnsQkurXyuwaPZiUSpLTY58bedSYsdK8Is",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit matches every component of the source definition and the selected conjectural relation: positive base and exponent domains, exact powers, decimal digit membership, the minimum and the absent sentinel, and the precise signed comparison or two-direction classification. Both translations retain these same conditions.",
+  "source_digest": "60d53af5fe41d10a632f2a99865c0c1265719d2c37b51e922c69c5400165eda6",
+  "target_id": "proposition"
+}
