@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-192525-775B-IsraelFirstNineAtTwelfthPower",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c935c7d8d8815bca29bb52a4eb8c22c28f03a278c50fb353bee2f2d3eaa83846",
+      "source": {
+        "revision": "29fa8198110ec4ddf1eab2db513639502511e2e9",
+        "path": "README.md",
+        "sha256": "60d53af5fe41d10a632f2a99865c0c1265719d2c37b51e922c69c5400165eda6",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Exact characterization of a first occurrence at exponent twelve.",
+        "prior_credit": "Robert Israel proposed the equivalence in OEIS A391120. In Open Math Agents, azmiozgen gave the statement and kelanok verified that twice a power of ten has the stated first occurrence. The converse is the outstanding direction."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs it true for every positive integer $n$ that\n$$a(n)=12\\quad\\Longleftrightarrow\\quad n=2\\cdot10^j\\ \\text{for some integer }j\\ge0?$$",
+          "title": "Which bases first give a decimal nine at the twelfth power?",
+          "value": "The question classifies the bases with first occurrence exactly at twelve, including both directions of the equivalence."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $a(n)$ 为使 $n^k$ 的十进制表示中至少有一位是 $9$ 的最小正整数 $k$。若不存在这样的指数，令 $a(n)=-1$。\n\n对每个正整数 $n$，以下等价关系是否成立？\n$$a(n)=12\\quad\\Longleftrightarrow\\quad \\exists\\,j\\in\\mathbb Z_{\\ge0},\\ n=2\\cdot10^j\\ ?$$",
+          "title": "哪些底数恰在十二次幂首次出现数字九？",
+          "value": "这个问题要求刻画恰在十二次幂首次出现九的全部底数，并保留原猜想的两个方向。"
+        }
+      }
+    }
+  }
 }
