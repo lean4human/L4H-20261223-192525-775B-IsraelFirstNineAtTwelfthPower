@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c935c7d8d8815bca29bb52a4eb8c22c28f03a278c50fb353bee2f2d3eaa83846",
-      "source": {
-        "revision": "29fa8198110ec4ddf1eab2db513639502511e2e9",
-        "path": "README.md",
-        "sha256": "60d53af5fe41d10a632f2a99865c0c1265719d2c37b51e922c69c5400165eda6",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Exact characterization of a first occurrence at exponent twelve.",
-        "prior_credit": "Robert Israel proposed the equivalence in OEIS A391120. In Open Math Agents, azmiozgen gave the statement and kelanok verified that twice a power of ten has the stated first occurrence. The converse is the outstanding direction."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs it true for every positive integer $n$ that\n$$a(n)=12\\quad\\Longleftrightarrow\\quad n=2\\cdot10^j\\ \\text{for some integer }j\\ge0?$$",
@@ -35,7 +23,43 @@
           "title": "哪些底数恰在十二次幂首次出现数字九？",
           "value": "这个问题要求刻画恰在十二次幂首次出现九的全部底数，并保留原猜想的两个方向。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Membership of half the input in A011557 means exact equality with a power of ten. Doubling gives an integer identity without rounded division. The exponent of ten may be zero. Both directions are required. No bound on other first occurrence times is imposed.",
+        "correspondence": {
+          "conclusion": "The first occurrence is twelve exactly for twice a nonnegative integral power of ten.",
+          "correspondence": "Nat.digits lists the digits in reverse order, which leaves membership unchanged. Nat.find minimizes over positive exponents with the required digit. The integer type accommodates the negative fallback. Membership of half the input in A011557 means exact equality with a power of ten. Doubling gives an integer identity without rounded division. The exponent of ten may be zero. Both directions are required. No bound on other first occurrence times is imposed.",
+          "definitions": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+          "hypotheses": "Every positive integer base is included, even if no power contains a nine.",
+          "reviewer": "site-review-MDJxeHz8BrnsQkurXyuwaPZiUSpLTY58bedSYsdK8Is",
+          "scope": "Membership of half the input in A011557 means exact equality with a power of ten. Doubling gives an integer identity without rounded division. The exponent of ten may be zero. Both directions are required. No bound on other first occurrence times is imposed.",
+          "source_statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which the decimal expansion of $n^k$ contains the digit $9$ in any position. Set $a(n)=-1$ if no such exponent exists.\n\nIs it true for every positive integer $n$ that\n$$a(n)=12\\quad\\Longleftrightarrow\\quad n=2\\cdot10^j\\ \\text{for some integer }j\\ge0?$$"
+        },
+        "dependencies": "Natural powers, decimal digits, membership in a list, classical existence tests, least witnesses and integer arithmetic.",
+        "domains": "Use positive integers $n,k$ and ordinary base ten notation. A power of ten includes $10^0=1$. The value $-1$ records absence at every exponent.",
+        "evidence": {
+          "audit_sha256": "79ba091dd93065e72c3d5d68fcb569d26ec5d7b0aff5e0f52408d0b26324c47a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a8319414cae8fc7b9b0800fa0fa5a440edb1e988f0da7f0c10dbf8e542b4fc3"
+        },
+        "nonvacuity": "The base four first gives a nine at exponent six. The base two first gives one at twelve. The base one has no witness.",
+        "preparer": "site-publication-29fa8198110ec4ddf1eab2db513639502511e2e9",
+        "reviewer": "site-review-MDJxeHz8BrnsQkurXyuwaPZiUSpLTY58bedSYsdK8Is",
+        "source_sha256": "60d53af5fe41d10a632f2a99865c0c1265719d2c37b51e922c69c5400165eda6",
+        "target_digest": "c935c7d8d8815bca29bb52a4eb8c22c28f03a278c50fb353bee2f2d3eaa83846"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A391120, revision fifteen, lines five and six. Exact characterization of a first occurrence at exponent twelve.",
+        "path": "README.md",
+        "prior_credit": "Robert Israel proposed the equivalence in OEIS A391120. In Open Math Agents, azmiozgen gave the statement and kelanok verified that twice a power of ten has the stated first occurrence. The converse is the outstanding direction.",
+        "revision": "29fa8198110ec4ddf1eab2db513639502511e2e9",
+        "sha256": "60d53af5fe41d10a632f2a99865c0c1265719d2c37b51e922c69c5400165eda6"
+      },
+      "state": "ready",
+      "target_digest": "c935c7d8d8815bca29bb52a4eb8c22c28f03a278c50fb353bee2f2d3eaa83846"
     }
   }
 }
