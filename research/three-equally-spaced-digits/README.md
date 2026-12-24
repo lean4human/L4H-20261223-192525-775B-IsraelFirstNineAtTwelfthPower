@@ -20,3 +20,17 @@ python3 -B research/three-equally-spaced-digits/replay.py
 ```
 
 The three printed Lean declarations depend only on propext, Classical.choice and Quot.sound. Codex (GPT-6) developed and checked the original Lean and Python code. Original contributions are licensed CC BY 4.0.
+
+## Two low nonzero digits followed by a wide gap
+
+The theorem `ThreeSpaced.wide_gap_time` also gives a bound for a different family. Strip trailing zeros and let the two lowest nonzero digits be at positions zero and `e`, with `e` positive. If all higher digits begin at position `3 * e + 8` or later, a nine occurs within the first ten powers. The digits above the cutoff may be arbitrary.
+
+For large `e`, expand the power of the two-digit prefix in base `10^e`. The finite check picks a power whose coefficients fit and whose first four blocks contain a nine within the first eight digits of a block. For smaller `e`, the finite check reads the low digits of the exact powers. Raising to a power preserves congruence modulo the cutoff. Multiplying the original base by a power of ten shifts the witness in its power by the corresponding number of places.
+
+For example, when the two lowest digits are one and two at positions zero and eight, their two-digit prefix has a nine at position 26 of its tenth power. Adding any multiple of `10^32` preserves that digit. Appending three trailing zeros then moves it to position 56.
+
+The independent replay checks all 81 large-gap digit pairs and all 567 small-gap inputs. It also compares the actual digit before and after adding three different upper tails. The calculation extends the [two-nonzero-digit result](https://github.com/lean4human/L4H-20261223-192525-775B-IsraelFirstNineAtTwelfthPower/issues/2#issuecomment-8008069854) by bounding the position of a witnessing nine.
+
+```sh
+python3 -B research/three-equally-spaced-digits/replay_wide_gap.py
+```

@@ -163,8 +163,126 @@ theorem sharp_at_111 : israelNineTime 111 = 7 := by
   rw [eq]
   rfl
 
+/-- A nine below the cutoff depends only on the residue modulo that power of ten. -/
+private theorem low_nine_of_modEq {a b m i : ℕ} (h : a ≡ b [MOD 10 ^ m])
+    (hi : i < m) (nine : a / 10 ^ i % 10 = 9) :
+    b / 10 ^ i % 10 = 9 := by
+  have hd : 10 ^ (i + 1) ∣ 10 ^ m := Nat.pow_dvd_pow 10 (by omega)
+  have hm := h.of_dvd hd
+  change a % 10 ^ (i + 1) = b % 10 ^ (i + 1) at hm
+  have eq : a / 10 ^ i % 10 = b / 10 ^ i % 10 := by
+    simpa only [pow_succ, Nat.mod_mul_right_div_self] using
+      congrArg (fun x : ℕ => x / 10 ^ i) hm
+  exact eq.symm.trans nine
+
+private def gapWideCell (a b k : ℕ) : Prop :=
+  let coefficients := blocks a b 0 k
+  (∀ d ∈ coefficients, d < 100000000) ∧
+  ∃ j : Fin 4, ∃ i : Fin 8, (coefficients[j.val]?.getD 0) / 10 ^ i.val % 10 = 9
+
+private instance (a b k : ℕ) : Decidable (gapWideCell a b k) := by
+  unfold gapWideCell
+  infer_instance
+
+set_option maxHeartbeats 10000000 in
+private theorem gapWideTable : ∀ a b : Fin 9, ∃ k : Fin 10,
+    gapWideCell (a.val + 1) (b.val + 1) (k.val + 1) := by
+  decide +kernel
+
+private def gapSmallCell (a b e : ℕ) : Prop :=
+  ∃ k : Fin 10, ∃ i : Fin (3 * e + 8),
+    (a + b * 10 ^ e) ^ (k.val + 1) / 10 ^ i.val % 10 = 9
+
+private instance (a b e : ℕ) : Decidable (gapSmallCell a b e) := by
+  unfold gapSmallCell
+  infer_instance
+
+set_option maxHeartbeats 20000000 in
+private theorem gapSmallTable : ∀ a b : Fin 9, ∀ e : Fin 7,
+    gapSmallCell (a.val + 1) (b.val + 1) (e.val + 1) := by
+  decide +kernel
+
+private theorem eval_block_at (radix : ℕ) (xs : List ℕ)
+    (hr : 0 < radix) (bound : ∀ d ∈ xs, d < radix) (j : ℕ) :
+    Nat.ofDigits radix xs / radix ^ j % radix = (xs[j]?.getD 0) := by
+  induction xs generalizing j with
+  | nil => simp [Nat.ofDigits]
+  | cons d ds ih =>
+    have hd := bound d (by simp)
+    cases j with
+    | zero => simp [Nat.ofDigits_cons, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hd]
+    | succ j =>
+      rw [Nat.ofDigits_cons, pow_succ', ← Nat.div_div_eq_div_mul,
+        Nat.add_mul_div_left _ _ hr, Nat.div_eq_of_lt hd, zero_add]
+      simpa using ih (fun z hz => bound z (List.mem_cons_of_mem d hz)) j
+
+private theorem block_nine_at (m e j i c : ℕ) (hi : i < e)
+    (digit : c / 10 ^ i % 10 = 9) (h : m / (10 ^ e) ^ j % 10 ^ e = c) :
+    m / 10 ^ (e * j + i) % 10 = 9 := by
+  rw [pow_add, pow_mul, ← Nat.div_div_eq_div_mul]
+  apply low_nine_of_modEq (m := e) _ hi digit
+  show c % 10 ^ e = (m / (10 ^ e) ^ j) % 10 ^ e
+  rw [← h, Nat.mod_mod]
+
+private theorem low_two_digit_nine (a b e : ℕ) (ha : 1 ≤ a) (ua : a ≤ 9)
+    (hb : 1 ≤ b) (ub : b ≤ 9) (he : 1 ≤ e) :
+    ∃ k i : ℕ, 1 ≤ k ∧ k ≤ 10 ∧ i < 3 * e + 8 ∧
+      (a + b * 10 ^ e) ^ k / 10 ^ i % 10 = 9 := by
+  let a' : Fin 9 := ⟨a - 1, by omega⟩
+  let b' : Fin 9 := ⟨b - 1, by omega⟩
+  have ea : a'.val + 1 = a := by change a - 1 + 1 = a; omega
+  have eb : b'.val + 1 = b := by change b - 1 + 1 = b; omega
+  by_cases hw : e < 8
+  · let e' : Fin 7 := ⟨e - 1, by omega⟩
+    have ee : e'.val + 1 = e := by change e - 1 + 1 = e; omega
+    obtain ⟨k, hk⟩ := gapSmallTable a' b' e'
+    rw [ea, eb, ee] at hk
+    obtain ⟨i, hi⟩ := hk
+    exact ⟨k.val + 1, i.val, by omega, by omega, i.isLt, hi⟩
+  · obtain ⟨k, hk⟩ := gapWideTable a' b'
+    rw [ea, eb] at hk
+    obtain ⟨bound, j, i, nine⟩ := hk
+    have base : 100000000 ≤ 10 ^ e :=
+      Nat.pow_le_pow_right (by decide : 0 < 10) (by omega : 8 ≤ e)
+    have eval := eval_block_at (10 ^ e) (blocks a b 0 (k.val + 1))
+      (pow_pos (by decide) _) (fun z hz => lt_of_lt_of_le (bound z hz) base) j.val
+    rw [eval_blocks, zero_mul, add_zero] at eval
+    have hj : e * j.val ≤ 3 * e := by
+      simpa [Nat.mul_comm] using Nat.mul_le_mul_left e (by omega : j.val ≤ 3)
+    exact ⟨k.val + 1, e * j.val + i.val, by omega, by omega, by omega,
+      block_nine_at _ _ _ _ _ (by omega) nine eval⟩
+
+/-- Any higher digits may be appended above the cutoff without destroying the witness. -/
+theorem early_nine_from_two_low_digits (a b e f tail j : ℕ)
+    (ha : 1 ≤ a) (ua : a ≤ 9) (hb : 1 ≤ b) (ub : b ≤ 9)
+    (he : 1 ≤ e) (hf : 3 * e + 8 ≤ f) :
+    ∃ k : ℕ, 1 ≤ k ∧ k ≤ 10 ∧
+      9 ∈ Nat.digits 10 (((a + b * 10 ^ e + 10 ^ f * tail) * 10 ^ j) ^ k) := by
+  obtain ⟨k, i, hk, hu, hi, nine⟩ := low_two_digit_nine a b e ha ua hb ub he
+  have same : (a + b * 10 ^ e) ≡ (a + b * 10 ^ e + 10 ^ f * tail) [MOD 10 ^ f] := by
+    change (a + b * 10 ^ e) % 10 ^ f = (a + b * 10 ^ e + 10 ^ f * tail) % 10 ^ f
+    rw [Nat.add_mul_mod_self_left]
+  have nine := low_nine_of_modEq (same.pow k) (lt_of_lt_of_le hi hf) nine
+  have pos : 0 < a + b * 10 ^ e + 10 ^ f * tail := by omega
+  exact ⟨k, hk, hu, trailing_zeros pos k (nine_of_position _ i nine)⟩
+
+theorem wide_gap_time (a b e f tail j : ℕ)
+    (ha : 1 ≤ a) (ua : a ≤ 9) (hb : 1 ≤ b) (ub : b ≤ 9)
+    (he : 1 ≤ e) (hf : 3 * e + 8 ≤ f) :
+    israelNineTime ((a + b * 10 ^ e + 10 ^ f * tail) * 10 ^ j) ≤ 10 := by
+  obtain ⟨k, hk, hu, nine⟩ := early_nine_from_two_low_digits a b e f tail j ha ua hb ub he hf
+  have existsNine : ∃ k : ℕ, 1 ≤ k ∧
+      9 ∈ Nat.digits 10 (((a + b * 10 ^ e + 10 ^ f * tail) * 10 ^ j) ^ k) :=
+    ⟨k, hk, nine⟩
+  unfold israelNineTime
+  rw [dite_eq_left existsNine]
+  have bound : Nat.find existsNine ≤ k := Nat.find_min' existsNine (show 1 ≤ k ∧ 9 ∈ Nat.digits 10 (((a + b * 10 ^ e + 10 ^ f * tail) * 10 ^ j) ^ k) from ⟨hk, nine⟩)
+  exact_mod_cast bound.trans hu
+
 end ThreeSpaced
 
 #print axioms ThreeSpaced.three_spaced
 #print axioms ThreeSpaced.three_spaced_time
 #print axioms ThreeSpaced.sharp_at_111
+
+#print axioms ThreeSpaced.wide_gap_time
